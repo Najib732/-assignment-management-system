@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Register</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;padding:20px}
+    form{max-width:420px;margin:0 auto}
+    label{display:block;margin-top:12px}
+    input,select{width:100%;padding:8px;margin-top:4px}
+    button{margin-top:12px;padding:10px 14px}
+    .msg{margin-top:12px}
+  </style>
+</head>
+<body>
+  <h2>Admin Register</h2>
+  <form id="registerForm">
+    <label>Name<input type="text" id="name" required/></label>
+    <label>Email<input type="email" id="email" required/></label>
+    <label>Password<input type="password" id="password" required/></label>
+    <label>User Type<select id="userType"></select></label>
+    <button type="submit">Create Account</button>
+  </form>
+  <div class="msg" id="msg"></div>
+
+  <script>
+    const apiBase = window.location.origin;
+    async function loadUserTypes(){
+      try{
+        const res = await fetch('/api/usertype');
+        const types = await res.json();
+        const sel = document.getElementById('userType');
+        types.forEach(t=>{
+          const opt = document.createElement('option');
+          opt.value = t.id;
+          opt.textContent = t.typeName;
+          sel.appendChild(opt);
+        });
+      }catch(err){console.error(err)}
+    }
+
+    function showMsg(text,ok=true){
+      const el = document.getElementById('msg');
+      el.textContent = text;
+      el.style.color = ok? 'green':'red';
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', async e=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const userTypeId = parseInt(document.getElementById('userType').value,10) || 0;
+
+      if(!name || !email || !password){ showMsg('Fill required fields', false); return; }
+
+      try{
+        const body = { name, email, password, userTypeId };
+        const res = await fetch('/api/user', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if(res.ok){
+          showMsg('Account created successfully');
+          document.getElementById('registerForm').reset();
+        }else{
+          const text = await res.text();
+          showMsg('Error: ' + text, false);
+        }
+      }catch(err){
+        showMsg('Request failed', false);
+      }
+    });
+
+    loadUserTypes();
+  </script>
+</body>
+</html>

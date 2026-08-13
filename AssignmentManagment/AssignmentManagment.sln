@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# 
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AssignmentManagment", "AssignmentManagment\AssignmentManagment.csproj", "{33D452C8-5CF8-4630-AE67-26EEE23941E0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AssignmentManagment.Tests", "AssignmentManagment.Tests\AssignmentManagment.Tests.csproj", "{130264D7-4756-4403-8048-801173CD1E2B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{33D452C8-5CF8-4630-AE67-26EEE23941E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33D452C8-5CF8-4630-AE67-26EEE23941E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33D452C8-5CF8-4630-AE67-26EEE23941E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33D452C8-5CF8-4630-AE67-26EEE23941E0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{130264D7-4756-4403-8048-801173CD1E2B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{130264D7-4756-4403-8048-801173CD1E2B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{130264D7-4756-4403-8048-801173CD1E2B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{130264D7-4756-4403-8048-801173CD1E2B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

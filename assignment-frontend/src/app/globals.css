@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  /* Color tokens — "academic ledger" palette */
+  --ink: #1c2430;
+  --ink-soft: #333f4f;
+  --paper: #f5f1e6;
+  --paper-raised: #fbf9f3;
+  --rule: #cdc2a3;
+  --rule-strong: #a99a71;
+  --brass: #9c7a2e;
+  --brass-soft: #d9c48f;
+  --sage: #4c6650;
+  --sage-soft: #dbe5da;
+  --rust: #8f3b2a;
+  --rust-soft: #ecd8d0;
+  --slate: #52606d;
+  --slate-soft: #e2e6ea;
+
+  /* System-safe stacks approximating Source Serif 4 / IBM Plex Sans / IBM Plex Mono
+     so the build never depends on fetching fonts.googleapis.com. Swap in
+     next/font/local with self-hosted woff2 files if you want the exact faces. */
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-brass: var(--brass);
+  --color-brass-soft: var(--brass-soft);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-rust: var(--rust);
+  --color-rust-soft: var(--rust-soft);
+  --color-slate: var(--slate);
+  --color-slate-soft: var(--slate-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--rule);
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-body);
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 100% 2.15rem;
+  background-attachment: local;
+}
+
+::selection {
+  background: var(--brass-soft);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.rule {
+  border-top: 1px solid var(--rule);
+}
+
+.rule-strong {
+  border-top: 1px solid var(--rule-strong);
+}
+
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 0 var(--rule), 0 8px 20px -16px rgba(28, 36, 48, 0.35);
+}
+
+.tab-edge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -1px;
+  bottom: 0;
+  width: 1px;
+  background-image: linear-gradient(var(--rule-strong) 60%, transparent 0%);
+  background-size: 1px 10px;
+  background-repeat: repeat-y;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}

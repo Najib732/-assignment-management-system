@@ -1,0 +1,19 @@
+# .NET build output
+bin/
+obj/
+
+# Environment files (real secrets — never commit)
+.env
+
+# Uploaded files (runtime artifacts)
+wwwroot/uploads/
+
+# Rider / Visual Studio
+.idea/
+.vs/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
